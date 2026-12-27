@@ -246,6 +246,31 @@
 
 # ####
 
+# Public contract: Inside Macintosh: Processes, Process Manager summary.
+# https://dev.os9.ca/techpubs/mac/Processes/Processes-52.html
+# The existing Executor entry below records the extra 68K stack argument.
+- not-for: Executor
+  function:
+    name: __MultiversalGetFrontProcess68K
+    return: OSErr
+    args:
+      - name: serial_number
+        type: ProcessSerialNumber*
+      - name: dummy
+        type: int32_t
+    dispatcher: OSDispatch
+    selector: 0x0039
+
+- not-for: Executor
+  function:
+    name: GetFrontProcess
+    return: OSErr
+    args:
+      - name: serial_number
+        type: ProcessSerialNumber*
+    body: |
+      return __MultiversalGetFrontProcess68K(serial_number, -1);
+
 - only-for: Executor
   function:
     name: GetFrontProcess
