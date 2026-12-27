@@ -39,6 +39,10 @@ int navigation_options_probe(void)
     error = navigation_options_initialize(&guarded.options);
     if (error != 0)
         return error;
+    /* A successful no-op must not pass: the initializer writes the version.
+       Its expected value comes from the existing MIT definition. */
+    if (guarded.options.version != kNavDialogOptionsVersion)
+        return 2;
     for (i = 0; i < 16; ++i)
         if (guarded.before[i] != 0xA5 || guarded.after[i] != 0xA5)
             return 1;
