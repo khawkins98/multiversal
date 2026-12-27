@@ -29,6 +29,15 @@
     name: NavAskDiscardChangesResult
     type: uint32_t
 
+# Source: Apple Navigation Services Reference, save/discard alert constants.
+# The deprecated classic alert entries link these action and result types.
+- enum:
+    values:
+      - name: kNavAskDiscardChanges
+        value: 1
+      - name: kNavAskDiscardChangesCancel
+        value: 2
+
 - typedef:
     name: NavEventCallbackMessage
     type: uint32_t
@@ -66,9 +75,31 @@
     name: NavAskSaveChangesResult
     type: uint32_t
 
+# Source: Apple Navigation Services Reference, save/discard alert constants.
+# The deprecated classic alert entries link these action and result types.
+- enum:
+    values:
+      - name: kNavAskSaveChangesSave
+        value: 1
+      - name: kNavAskSaveChangesCancel
+        value: 2
+      - name: kNavAskSaveChangesDontSave
+        value: 3
+
 - typedef:
     name: NavAskSaveChangesAction
     type: uint32_t
+
+# Source: Apple Navigation Services Reference, save/discard alert constants.
+# The deprecated classic alert entries link these action and result types.
+- enum:
+    values:
+      - name: kNavSaveChangesOther
+        value: 0
+      - name: kNavSaveChangesClosingDocument
+        value: 1
+      - name: kNavSaveChangesQuittingApplication
+        value: 2
 
 - typedef:
     name: NavSortOrder
