@@ -271,8 +271,11 @@
     name: NavTypeListHandle
     type: NavTypeList**
 
+# Invocation names/signatures: Apple Navigation Services Reference, UPP functions.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Navigation_Services_Ref/Reference/reference.html
 - funptr:
     name: NavEventUPP
+    invoke: InvokeNavEventUPP
     args:
       - name: callBackSelector
         type: NavEventCallbackMessage
@@ -283,6 +286,7 @@
 
 - funptr:
     name: NavPreviewUPP
+    invoke: InvokeNavPreviewUPP
     return: Boolean
     args:
       - name: callbackParms
@@ -292,6 +296,7 @@
   
 - funptr:
     name: NavObjectFilterUPP
+    invoke: InvokeNavObjectFilterUPP
     return: Boolean
     args:
       - name: theItem
