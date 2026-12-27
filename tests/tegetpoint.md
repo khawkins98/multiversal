@@ -29,6 +29,7 @@ Compiler: `ghcr.io/autc04/retro68@sha256:e8b6cc8ac3c0cf26dcb299d5396cc7055c102b6
 
 ```
 ruby tests/tegetpoint_return.rb
+sh tests/tegetpoint_compile.sh
 ruby make-multiverse.rb -G CIncludes -o /tmp/point-c
 ruby make-multiverse.rb -G Executor -o /tmp/point-executor
 ```
@@ -37,11 +38,19 @@ Generate the baseline in separate directories and compare all files. Observed:
 Executor output byte-identical; CIncludes output differs only in the public
 TEGetPoint result type. Rez, 68K library assembly and generated glue unchanged.
 
-Compile `tests/tegetpoint.c` against the generated CIncludes directory with
-`m68k-apple-macos-gcc` and `powerpc-apple-macos-gcc`, `-Werror -O2 -S`.
-Observed: both compile; PPC forwards caller result storage, while the 68K trap
-sequence remains `0x3F3C, 0x0008, 0xA83D`. A baseline LONGINT-returning wrapper
-has identical 68K assembly apart from its source filename.
+The compile script archives the exact baseline above, generates baseline and
+current headers in disposable directories, and uses the pinned Docker image to
+compile `tests/tegetpoint.c` with both compilers, `-Werror -O2 -S` and
+`-Werror -O0 -c`, with explicit
+include paths. It requires the documented Point API to fail compilation against
+baseline headers on both targets and pass against corrected headers. It also
+checks the emitted 68K trap sequence and the native PPC call. This negative
+check demonstrates a baseline public-type mismatch, not a 68K runtime failure.
+
+A separate manual comparison of the baseline's LONGINT-returning wrapper with
+the corrected Point-returning wrapper produced identical 68K assembly apart
+from source filename. That comparison assesses preservation of the old scalar
+calling sequence; it is distinct from the negative Point API compile test.
 
 These are generation and compile checks, not runtime proof. Guest execution,
 full Retro68 rebuild and Executor compilation/execution remain unmeasured.
