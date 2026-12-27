@@ -733,7 +733,23 @@
 
 # ####
 
-- function:
+# Inside Macintosh: Text, TextEdit, p. 2-108 specifies a Point result.
+# Executor retains its packed scalar representation.
+- not-for: Executor
+  function:
+    name: TEGetPoint
+    return: Point
+    args:
+      - name: offset
+        type: INTEGER
+      - name: teh
+        type: TEHandle
+    dispatcher: TEDispatch
+    selector: 0x0008
+    executor: C_
+
+- only-for: Executor
+  function:
     name: TEGetPoint
     return: LONGINT
     args:
