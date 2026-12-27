@@ -144,6 +144,7 @@
             "type": "object",
             "properties": {
                 "name": { "type": "string" },
+                "invoke": { "type": "string", "description": "Opt-in non-Carbon invocation helper name for a stack-based UPP." },
                 "return": { "type": "string" },
                 "args": { 
                     "type": "array",

@@ -334,6 +334,9 @@ class CIncludesGenerator < Generator
 
 
     def declare_funptr(value)
+        if value["invoke"] && value["callconv"] == "C" then
+            raise "invocation helpers require a stack-based UPP"
+        end
         if value["callconv"] == "C" then
             # A native C function pointer: no pascal, no UPP, name as given.
             args = (value["args"] or [])
@@ -372,6 +375,13 @@ class CIncludesGenerator < Generator
                 shift += 2
             end
         end
+        # Invocation is opt-in: published helper names are not implied by every UPP.
+        invoke = value["invoke"]
+        if invoke && args.any? {|arg| arg["register"]} then
+            raise "unsupported invocation helper: #{name}"
+        end
+        invoke_args = args + [{"name" => "userUPP", "type" => "#{name}UPP"}]
+        argnames = args.map {|arg| arg["name"]}.join(", ")
         @out << "#if TARGET_API_MAC_CARBON\n"
         @out << "typedef struct Opaque#{name}Proc *#{name}UPP;\n"
         @out << "pascal #{name}UPP New#{name}UPP(#{name}ProcPtr proc);\n"
@@ -385,6 +395,16 @@ class CIncludesGenerator < Generator
             "(#{name}UPP)NewRoutineDescriptor((ProcPtr)(proc), upp#{name}ProcInfo, GetCurrentArchitecture())")
         declare_inline("Dispose#{name}UPP", nil, [{"name"=>"upp", "type"=>"#{name}UPP"}],
             "DisposeRoutineDescriptor((UniversalProcPtr)(upp))")
+        if invoke then
+            result = value["return"] || "void"
+            @out << "static __inline__ #{result} #{invoke}("
+            @out << invoke_args.map {|arg| decl(arg["type"], arg["name"])}.join(", ")
+            @out << ") { "
+            @out << "return " unless result == "void"
+            @out << "(#{result})CallUniversalProc(userUPP, upp#{name}ProcInfo"
+            @out << ", #{argnames}" unless args.empty?
+            @out << "); }\n"
+        end
         @out << <<~UPPDECL
             #else
 
@@ -392,6 +412,16 @@ class CIncludesGenerator < Generator
             #define New#{name}UPP(proc) (proc)
             #define Dispose#{name}UPP(proc) do { } while(false)
 
+        UPPDECL
+        if invoke then
+            result = value["return"] || "void"
+            @out << "static __inline__ #{result} #{invoke}("
+            @out << invoke_args.map {|arg| decl(arg["type"], arg["name"])}.join(", ")
+            @out << ") { "
+            @out << "return " unless result == "void"
+            @out << "userUPP(#{argnames}); }\n"
+        end
+        @out << <<~UPPDECL
             #endif
 
             #define New#{name}Proc(proc) New#{name}UPP(proc)
