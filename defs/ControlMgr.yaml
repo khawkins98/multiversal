@@ -667,3 +667,29 @@
         type: LONGINT
     name: ControlDefUPP
 
+
+# Classic tab metadata: Apple Control Manager Reference (1998), Data Types,
+# Control Data Tag Constants, and Control Definition IDs.
+# https://dev.os9.ca/techpubs/new/ControlMgr8Ref/ControlMgrRef.e.html
+- struct:
+    name: ControlTabInfoRec
+    members:
+      - name: version
+        type: int16_t
+      - name: iconSuiteID
+        type: int16_t
+      - name: name
+        type: Str255
+
+- enum:
+    values:
+      - name: kControlTabLargeProc
+        value: 128
+      - name: kControlTabSmallProc
+        value: 129
+      - name: kControlTabContentRectTag
+        value: "'rect'"
+      - name: kControlTabEnabledFlagTag
+        value: "'enab'"
+      - name: kControlTabInfoTag
+        value: "'tabi'"
