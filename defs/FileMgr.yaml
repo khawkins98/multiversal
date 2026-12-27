@@ -1194,7 +1194,7 @@
       OSErr err;
       ParamBlockRec pb;
       pb.ioParam.ioRefNum = rn;
-      pb.ioParam.ioBuffer = buffp;
+      pb.ioParam.ioBuffer = (Ptr)buffp;
       pb.ioParam.ioReqCount = *count;
       pb.ioParam.ioPosMode = fsAtMark;
       err = PBReadSync(&pb);
@@ -1218,7 +1218,7 @@
       OSErr err;
       ParamBlockRec pb;
       pb.ioParam.ioRefNum = rn;
-      pb.ioParam.ioBuffer = (void *)buffp;
+      pb.ioParam.ioBuffer = (Ptr)buffp;
       pb.ioParam.ioReqCount = *count;
       pb.ioParam.ioPosMode = fsAtMark;
       err = PBWriteSync(&pb);
