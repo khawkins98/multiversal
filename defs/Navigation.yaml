@@ -283,6 +283,7 @@
 
 - funptr:
     name: NavPreviewUPP
+    return: Boolean
     args:
       - name: callbackParms
         type: NavCBRecPtr
@@ -291,6 +292,7 @@
   
 - funptr:
     name: NavObjectFilterUPP
+    return: Boolean
     args:
       - name: theItem
         type: AEDesc *
