@@ -1,0 +1,49 @@
+# CarbonLib 1.1+ item population and text/icon data contracts.
+# Public Data Browser Reference: AddDataBrowserItems, DataBrowserItemDataRef,
+# SetDataBrowserItemDataText and SetDataBrowserItemDataIcon.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/databrow_reference/index.html
+# TN2009 independently documents the three routines and callback-only setters.
+# https://leopard-adc.pepas.com/technotes/tn/tn2009.html
+# Public reference defines ItemDataRef as void*, not an inferred private tag.
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- typedef:
+    name: DataBrowserItemDataRef
+    type: void*
+
+- function:
+    name: AddDataBrowserItems
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: container
+        type: DataBrowserItemID
+      - name: numItems
+        type: ItemCount
+      - name: items
+        type: const DataBrowserItemID*
+      - name: preSortProperty
+        type: DataBrowserPropertyID
+
+- function:
+    name: SetDataBrowserItemDataText
+    return: OSStatus
+    args:
+      - name: itemData
+        type: DataBrowserItemDataRef
+      - name: theData
+        type: CFStringRef
+    comment: Call from the item-data callback; caller remains responsible for releasing the string.
+
+- function:
+    name: SetDataBrowserItemDataIcon
+    return: OSStatus
+    args:
+      - name: itemData
+        type: DataBrowserItemDataRef
+      - name: theData
+        type: IconRef
+    comment: Call from the item-data callback; the browser retains the icon.
+
+- verbatim: "#endif /* PowerPC Carbon CFM Data Browser item data */"
