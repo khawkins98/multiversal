@@ -1172,3 +1172,49 @@
         type: WindowRef
       - name: r
         type: const Rect*
+
+# Source: Apple Window Manager Reference, CreateNewWindow and window classes.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Window_Manager/Reference/reference.html
+# CFM-dependent binding; no canonical 68K trap selector is supplied.
+- typedef:
+    name: WindowClass
+    type: uint32_t
+
+- typedef:
+    name: WindowAttributes
+    type: uint32_t
+
+- enum:
+    values:
+      - name: kFloatingWindowClass
+        value: 5
+      - name: kDocumentWindowClass
+        value: 6
+      - name: kWindowNoAttributes
+        value: 0
+      - name: kWindowCloseBoxAttribute
+        value: 1
+
+- function:
+    name: CreateNewWindow
+    return: OSStatus
+    cfm: WindowsLib
+    args:
+      - name: windowClass
+        type: WindowClass
+      - name: attributes
+        type: WindowAttributes
+      - name: contentBounds
+        type: const Rect *
+      - name: outWindow
+        type: WindowRef *
+
+# Source: Apple Programming With the Mac OS 8.5 Window Manager, InitFloatingWindows.
+# https://dev.os9.ca/techpubs/new/ProgWMacOS8.5WindowMgr/WindowMgr.2e.html
+- function:
+    name: InitFloatingWindows
+    return: OSStatus
+    cfm: WindowsLib
+    comment: |
+      Available in Mac OS 8.6 and later. Call instead of InitWindows, after
+      InitGraf and InitFonts and before other Window Manager routines.
