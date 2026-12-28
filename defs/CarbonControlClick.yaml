@@ -1,0 +1,30 @@
+# Bounded PowerPC Carbon CFM binding; no 68K trap selector inferred.
+# Public classic Control Manager Reference, Handling Events in Controls:
+# https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/ControlManager/ControlMgr8Ref/ControlMgrRef.7.html
+# This publishes the original signed 16-bit spelling and Appearance requirement.
+# The current public reference uses EventModifiers; Event Manager Reference
+# explicitly defines that alias as UInt16:
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Event_Manager/Reference/reference.html
+# Current click declaration and semantics:
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Control_Manager/Reference/reference.html
+- typedef:
+    name: EventModifiers
+    type: UInt16
+
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- function:
+    name: HandleControlClick
+    return: ControlPartCode
+    args:
+      - name: inControl
+        type: ControlRef
+      - name: inWhere
+        type: Point
+      - name: inModifiers
+        type: EventModifiers
+      - name: inAction
+        type: ControlActionUPP
+    comment: Supply local coordinates and modifier bits; NULL uses no action callback.
+
+- verbatim: "#endif /* PowerPC Carbon CFM control click */"
