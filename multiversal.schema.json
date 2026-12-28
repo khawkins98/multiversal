@@ -122,6 +122,7 @@
                         "required": [ "type" ]
                     }
                 },
+                "cfm": { "type": "string", "description": "CFM library name used to resolve this function." },
                 "trap": { "type": "integer" },
                 "inline": { "type": "string" },
                 "noinline": { "type": "string" },
