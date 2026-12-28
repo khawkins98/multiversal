@@ -1,0 +1,201 @@
+# CFM-dependent bindings through the existing Multiversal CFM bridge.
+# These declarations do not supply canonical 68K trap selectors.
+# Source: Apple Mac OS 8 Toolbox Reference (January 8, 1998), Appearance Manager.
+# https://macrewind.com/techpubs/macos-8-toolbox-reference/
+# Color getters and current constant names: Apple Appearance Manager Reference.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Appearance_Manager/Reference/reference.html
+
+- typedef:
+    name: ThemeBrush
+    type: int16_t
+
+- typedef:
+    name: ThemeTextColor
+    type: int16_t
+
+- typedef:
+    name: ThemeDrawState
+    type: uint32_t
+
+- enum:
+    values:
+      - name: kThemeBrushDialogBackgroundActive
+        value: 1
+      - name: kThemeBrushDialogBackgroundInactive
+        value: 2
+      - name: kThemeBrushAlertBackgroundActive
+        value: 3
+      - name: kThemeBrushAlertBackgroundInactive
+        value: 4
+      - name: kThemeBrushModelessDialogBackgroundActive
+        value: 5
+      - name: kThemeBrushModelessDialogBackgroundInactive
+        value: 6
+      - name: kThemeBrushUtilityWindowBackgroundActive
+        value: 7
+      - name: kThemeBrushUtilityWindowBackgroundInactive
+        value: 8
+      - name: kThemeBrushListViewSortColumnBackground
+        value: 9
+      - name: kThemeBrushListViewBackground
+        value: 10
+      - name: kThemeBrushIconLabelBackground
+        value: 11
+      - name: kThemeBrushListViewSeparator
+        value: 12
+      - name: kThemeBrushChasingArrows
+        value: 13
+      - name: kThemeBrushDragHilite
+        value: 14
+      - name: kThemeBrushDocumentWindowBackground
+        value: 15
+      - name: kThemeBrushFinderWindowBackground
+        value: 16
+
+- enum:
+    values:
+      - name: kThemeTextColorDialogActive
+        value: 1
+      - name: kThemeTextColorDialogInactive
+        value: 2
+      - name: kThemeTextColorAlertActive
+        value: 3
+      - name: kThemeTextColorAlertInactive
+        value: 4
+      - name: kThemeTextColorModelessDialogActive
+        value: 5
+      - name: kThemeTextColorModelessDialogInactive
+        value: 6
+      - name: kThemeTextColorWindowHeaderActive
+        value: 7
+      - name: kThemeTextColorWindowHeaderInactive
+        value: 8
+      - name: kThemeTextColorPlacardActive
+        value: 9
+      - name: kThemeTextColorPlacardInactive
+        value: 10
+      - name: kThemeTextColorPlacardPressed
+        value: 11
+      - name: kThemeTextColorPushButtonActive
+        value: 12
+      - name: kThemeTextColorPushButtonInactive
+        value: 13
+      - name: kThemeTextColorPushButtonPressed
+        value: 14
+      - name: kThemeTextColorBevelButtonActive
+        value: 15
+      - name: kThemeTextColorBevelButtonInactive
+        value: 16
+      - name: kThemeTextColorBevelButtonPressed
+        value: 17
+      - name: kThemeTextColorPopupButtonActive
+        value: 18
+      - name: kThemeTextColorPopupButtonInactive
+        value: 19
+      - name: kThemeTextColorPopupButtonPressed
+        value: 20
+      - name: kThemeTextColorIconLabel
+        value: 21
+      - name: kThemeTextColorListView
+        value: 22
+
+- enum:
+    values:
+      - name: kThemeStateInactive
+        value: 0
+      - name: kThemeStateActive
+        value: 1
+      - name: kThemeStatePressed
+        value: 2
+
+- function:
+    name: RegisterAppearanceClient
+    return: OSStatus
+    cfm: AppearanceLib
+
+- function:
+    name: UnregisterAppearanceClient
+    return: OSStatus
+    cfm: AppearanceLib
+
+- function:
+    name: SetThemeWindowBackground
+    return: OSStatus
+    cfm: AppearanceLib
+    args:
+      - name: inWindow
+        type: WindowPtr
+      - name: inBrush
+        type: ThemeBrush
+      - name: inUpdate
+        type: Boolean
+
+- function:
+    name: SetThemeBackground
+    return: OSStatus
+    cfm: AppearanceLib
+    args:
+      - name: inBrush
+        type: ThemeBrush
+      - name: inDepth
+        type: int16_t
+      - name: inIsColorDevice
+        type: Boolean
+
+- function:
+    name: GetThemeBrushAsColor
+    return: OSStatus
+    cfm: AppearanceLib
+    args:
+      - name: inBrush
+        type: ThemeBrush
+      - name: inDepth
+        type: int16_t
+      - name: inColorDev
+        type: Boolean
+      - name: outColor
+        type: RGBColor *
+
+- function:
+    name: GetThemeTextColor
+    return: OSStatus
+    cfm: AppearanceLib
+    args:
+      - name: inColor
+        type: ThemeTextColor
+      - name: inDepth
+        type: int16_t
+      - name: inColorDev
+        type: Boolean
+      - name: outColor
+        type: RGBColor *
+
+- function:
+    name: DrawThemeListBoxFrame
+    return: OSStatus
+    cfm: AppearanceLib
+    args:
+      - name: inRect
+        type: const Rect *
+      - name: inState
+        type: ThemeDrawState
+
+- function:
+    name: DrawThemeFocusRect
+    return: OSStatus
+    cfm: AppearanceLib
+    args:
+      - name: inRect
+        type: const Rect *
+      - name: inHasFocus
+        type: Boolean
+
+- function:
+    name: DrawThemeEditTextFrame
+    return: OSStatus
+    cfm: AppearanceLib
+    args:
+      - name: inRect
+        type: const Rect *
+      - name: inState
+        type: ThemeDrawState
