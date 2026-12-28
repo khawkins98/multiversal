@@ -12,8 +12,9 @@ validator_type = jsonschema.validators.validator_for(schema)
 validator_type.check_schema(schema)
 validator = validator_type(schema)
 
-# Validate the complete consumer file, including its non-CFM entries.
-validator.validate(yaml.safe_load((root / "defs/Navigation.yaml").read_text()))
+# Validate complete consumer files, including their non-CFM entries.
+for name in ("Navigation", "Appearance", "ControlMgr"):
+    validator.validate(yaml.safe_load((root / "defs" / (name + ".yaml")).read_text()))
 
 # Check every existing CFM declaration, without tying unrelated definitions to
 # schema coverage that this test does not introduce.

@@ -693,3 +693,45 @@
         value: "'enab'"
       - name: kControlTabInfoTag
         value: "'tabi'"
+
+# Classic control data contracts (Appearance Manager 1.0 or later).
+# https://macrewind.com/techpubs/macos-8-toolbox-reference/setcontroldata/
+# https://macrewind.com/techpubs/macos-8-toolbox-reference/getcontroldata/
+# CFM-dependent binding; no canonical 68K trap selector is supplied here.
+- typedef:
+    name: ControlPartCode
+    type: int16_t
+
+- function:
+    name: SetControlData
+    return: OSErr
+    cfm: AppearanceLib
+    args:
+      - name: inControl
+        type: ControlHandle
+      - name: inPart
+        type: ControlPartCode
+      - name: inTagName
+        type: ResType
+      - name: inSize
+        type: Size
+      - name: inData
+        type: Ptr
+
+- function:
+    name: GetControlData
+    return: OSErr
+    cfm: AppearanceLib
+    args:
+      - name: inControl
+        type: ControlHandle
+      - name: inPart
+        type: ControlPartCode
+      - name: inTagName
+        type: ResType
+      - name: inBufferSize
+        type: Size
+      - name: inBuffer
+        type: Ptr
+      - name: outActualSize
+        type: Size *
