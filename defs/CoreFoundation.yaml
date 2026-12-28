@@ -1,0 +1,59 @@
+# Small PowerPC Carbon CFM string-ownership contract; no object layout.
+# Public CFString, CFAllocator and CFType references (declarations and opaque types):
+# https://leopard-adc.pepas.com/documentation/CoreFoundation/Reference/CFStringRef/Reference/reference.html
+# https://leopard-adc.pepas.com/documentation/CoreFoundation/Reference/CFAllocatorRef/Reference/reference.html
+# https://leopard-adc.pepas.com/documentation/CoreFoundation/Reference/CFTypeRef/Reference/reference.html
+# Classic context: TN1176 describes CoreFoundation 1.2 in Mac OS 9.
+# https://leopard-adc.pepas.com/technotes/tn/tn1176.html
+# Callers must check installed library availability; no minimum version is inferred.
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- struct:
+    name: __CFString
+
+- struct:
+    name: __CFAllocator
+
+- typedef:
+    name: CFStringRef
+    type: const __CFString*
+
+- typedef:
+    name: CFAllocatorRef
+    type: const __CFAllocator*
+
+- typedef:
+    name: CFTypeRef
+    type: const void*
+
+- typedef:
+    name: CFStringEncoding
+    type: UInt32
+
+- enum:
+    values:
+      - name: kCFStringEncodingMacRoman
+        value: 0
+      - name: kCFStringEncodingUTF8
+        value: 0x08000100
+
+- function:
+    name: CFStringCreateWithCString
+    return: CFStringRef
+    args:
+      - name: alloc
+        type: CFAllocatorRef
+      - name: cStr
+        type: const char*
+      - name: encoding
+        type: CFStringEncoding
+    comment: NULL allocator uses the default; caller owns a non-NULL returned string.
+
+- function:
+    name: CFRelease
+    args:
+      - name: cf
+        type: CFTypeRef
+    comment: Release an owned object; cf must not be NULL.
+
+- verbatim: "#endif /* PowerPC Carbon CFM Core Foundation */"
