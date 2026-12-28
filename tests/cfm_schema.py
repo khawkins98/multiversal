@@ -13,7 +13,7 @@ validator_type.check_schema(schema)
 validator = validator_type(schema)
 
 # Validate complete consumer files, including their non-CFM entries.
-for name in ("Navigation", "Appearance", "ControlMgr"):
+for name in ("Navigation", "Appearance", "ControlMgr", "Components", "OSA"):
     validator.validate(yaml.safe_load((root / "defs" / (name + ".yaml")).read_text()))
 
 # Check every existing CFM declaration, without tying unrelated definitions to

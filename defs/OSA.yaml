@@ -1,0 +1,192 @@
+# Apple Open Scripting Architecture Reference (2007-05-07), function, callback,
+# data type and constant descriptions; classic callback convention corroborated
+# by Inside Macintosh: Interapplication Communication, Scripting Components.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Open_Scripti_Architecture/Reference/reference.html
+# CFM bindings use AppleScriptLib, verified against existing Retro68 import metadata.
+# No 68K component dispatch selector is asserted.
+- typedef:
+    name: OSAID
+    type: uint32_t
+
+- typedef:
+    name: OSAError
+    type: ComponentResult
+
+- funptr:
+    name: OSAActiveUPP
+    invoke: InvokeOSAActiveUPP
+    return: OSErr
+    args:
+      - name: refCon
+        type: int32_t
+
+- enum:
+    values:
+      - name: typeOSAGenericStorage
+        value: "'scpt'"
+      - name: kOSANullScript
+        value: 0
+      - name: kOSAModeNull
+        value: 0
+      - name: kOSAComponentType
+        value: "'osa '"
+      - name: kOSAGenericScriptingComponentSubtype
+        value: "'scpt'"
+      - name: kOSAModePreventGetSource
+        value: 1
+      - name: kOSAModeNeverInteract
+        value: kAENeverInteract
+      - name: kOSAModeCanInteract
+        value: kAECanInteract
+      - name: kOSAModeAlwaysInteract
+        value: kAEAlwaysInteract
+      - name: kOSAModeDontReconnect
+        value: kAEDontReconnect
+      - name: kOSAModeCantSwitchLayer
+        value: 64
+      - name: kOSAModeDoRecord
+        value: 4096
+      - name: kOSAModeCompileIntoContext
+        value: 2
+      - name: kOSAModeAugmentContext
+        value: 4
+      - name: kOSAModeDisplayForHumans
+        value: 8
+      - name: kOSAErrorNumber
+        value: keyErrorNumber
+      - name: kOSAErrorMessage
+        value: keyErrorString
+      - name: kOSAErrorBriefMessage
+        value: "'errb'"
+      - name: kOSAErrorApp
+        value: "'erap'"
+      - name: kOSAErrorPartialResult
+        value: "'ptlr'"
+      - name: kOSAErrorOffendingObject
+        value: "'erob'"
+      - name: kOSAErrorExpectedType
+        value: "'errt'"
+      - name: kOSAErrorRange
+        value: "'erng'"
+      - name: errOSASystemError
+        value: -1750
+      - name: errOSAInvalidID
+        value: -1751
+      - name: errOSABadStorageType
+        value: -1752
+      - name: errOSAScriptError
+        value: -1753
+      - name: errOSABadSelector
+        value: -1754
+
+- function:
+    name: OSALoad
+    return: OSAError
+    cfm: AppleScriptLib
+    args:
+      - name: scriptingComponent
+        type: ComponentInstance
+      - name: scriptData
+        type: const AEDesc *
+      - name: modeFlags
+        type: int32_t
+      - name: resultingScriptID
+        type: OSAID *
+
+- function:
+    name: OSAExecute
+    return: OSAError
+    cfm: AppleScriptLib
+    args:
+      - name: scriptingComponent
+        type: ComponentInstance
+      - name: compiledScriptID
+        type: OSAID
+      - name: contextID
+        type: OSAID
+      - name: modeFlags
+        type: int32_t
+      - name: resultingScriptValueID
+        type: OSAID *
+
+- function:
+    name: OSADisplay
+    return: OSAError
+    cfm: AppleScriptLib
+    args:
+      - name: scriptingComponent
+        type: ComponentInstance
+      - name: scriptValueID
+        type: OSAID
+      - name: desiredType
+        type: DescType
+      - name: modeFlags
+        type: int32_t
+      - name: resultingText
+        type: AEDesc *
+
+- function:
+    name: OSADispose
+    return: OSAError
+    cfm: AppleScriptLib
+    args:
+      - name: scriptingComponent
+        type: ComponentInstance
+      - name: scriptID
+        type: OSAID
+
+- function:
+    name: OSACompile
+    return: OSAError
+    cfm: AppleScriptLib
+    args:
+      - name: scriptingComponent
+        type: ComponentInstance
+      - name: sourceData
+        type: const AEDesc *
+      - name: modeFlags
+        type: int32_t
+      - name: previousAndResultingScriptID
+        type: OSAID *
+
+- function:
+    name: OSAStore
+    return: OSAError
+    cfm: AppleScriptLib
+    args:
+      - name: scriptingComponent
+        type: ComponentInstance
+      - name: scriptID
+        type: OSAID
+      - name: desiredType
+        type: DescType
+      - name: modeFlags
+        type: int32_t
+      - name: resultingScriptData
+        type: AEDesc *
+
+- function:
+    name: OSASetActiveProc
+    return: OSAError
+    cfm: AppleScriptLib
+    args:
+      - name: scriptingComponent
+        type: ComponentInstance
+      - name: activeProc
+        type: OSAActiveUPP
+      - name: refCon
+        type: int32_t
+
+- function:
+    name: OSAScriptError
+    return: OSAError
+    cfm: AppleScriptLib
+    args:
+      - name: scriptingComponent
+        type: ComponentInstance
+      - name: selector
+        type: OSType
+      - name: desiredType
+        type: DescType
+      - name: resultingErrorDescription
+        type: AEDesc *

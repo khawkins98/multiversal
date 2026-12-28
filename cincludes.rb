@@ -128,7 +128,8 @@ class CIncludesGenerator < Generator
 
         out << "err = __cfmwrapper_connect(&symbol, \"\\p#{fun["cfm"]}\", \"\\p#{name}\", #{procinfo});"
         
-        if ["OSErr", "OSStatus"].include?(fun["return"]) then
+        # Explicit error domains propagate connector failures; width alone is insufficient.
+        if ["OSErr", "OSStatus", "OSAError", "ComponentResult"].include?(fun["return"]) then
             out << "if(err) return err;\n"
         elsif fun["return"] == "Boolean" then
             out << "if(err) return false;\n"
@@ -554,7 +555,7 @@ class CIncludesGenerator < Generator
             POSTAMBLE
         end
         
-        ["Components", "Appearance", "Carbon", "Devices", "Dialogs", "Errors", "Events", "Files", "FixMath",
+        ["OSA", "Components", "Appearance", "Carbon", "Devices", "Dialogs", "Errors", "Events", "Files", "FixMath",
             "Fonts", "Icons", "LowMem", "MacMemory", "MacTypes", "Memory", "Menus",
             "MixedMode", "NumberFormatting", "OSUtils", "Processes", "Quickdraw",
             "Resources", "SegLoad", "Sound", "TextEdit", "TextUtils", "Timer",
