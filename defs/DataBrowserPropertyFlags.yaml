@@ -1,0 +1,57 @@
+# Bounded classic Carbon Data Browser property/list-column flags.
+# Public Data Browser Reference: Property Flags Universal, Modifiers,
+# Offset/Mask for List View, List View Column Behavior and Table View Property.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/databrow_reference/index.html
+# Later OS X-documented type-select/no-gap/popup flags are intentionally outside this slice.
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- typedef:
+    name: DataBrowserListViewPropertyFlags
+    type: DataBrowserPropertyFlags
+
+- typedef:
+    name: DataBrowserTableViewPropertyFlags
+    type: UInt32
+
+- enum:
+    values:
+      - name: kDataBrowserUniversalPropertyFlagsMask
+        value: 0xFF
+      - name: kDataBrowserPropertyIsMutable
+        value: 1
+      - name: kDataBrowserDefaultPropertyFlags
+        value: 0
+      - name: kDataBrowserUniversalPropertyFlags
+        value: kDataBrowserUniversalPropertyFlagsMask
+      - name: kDataBrowserPropertyIsEditable
+        value: kDataBrowserPropertyIsMutable
+      - name: kDataBrowserPropertyFlagsOffset
+        value: 8
+      - name: kDataBrowserPropertyFlagsMask
+        value: 0xFF00
+      - name: kDataBrowserDoNotTruncateText
+        value: 0x0300
+      - name: kDataBrowserTruncateTextAtEnd
+        value: 0x0200
+      - name: kDataBrowserTruncateTextMiddle
+        value: 0
+      - name: kDataBrowserTruncateTextAtStart
+        value: 0x0100
+      - name: kDataBrowserViewSpecificFlagsOffset
+        value: 16
+      - name: kDataBrowserViewSpecificFlagsMask
+        value: 0x00FF0000
+      - name: kDataBrowserViewSpecificPropertyFlags
+        value: kDataBrowserViewSpecificFlagsMask
+      - name: kDataBrowserTableViewSelectionColumn
+        value: 0x00010000
+      - name: kDataBrowserListViewSelectionColumn
+        value: kDataBrowserTableViewSelectionColumn
+      - name: kDataBrowserListViewMovableColumn
+        value: 0x00020000
+      - name: kDataBrowserListViewSortableColumn
+        value: 0x00040000
+      - name: kDataBrowserListViewDefaultColumnFlags
+        value: kDataBrowserListViewMovableColumn + kDataBrowserListViewSortableColumn
+
+- verbatim: "#endif /* PowerPC Carbon CFM Data Browser property flags */"
