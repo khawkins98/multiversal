@@ -116,6 +116,11 @@ private
                     collect_dep(arg["type"])
                 end
                 @declared_names.merge value["variants"] if value["variants"]
+                # Opt-in CIncludes UPP invokers call Mixed Mode from an inline
+                # body, so its declaration must precede that body in Multiverse.h.
+                if key == "funptr" && value["invoke"] && @filter_key == "cincludes"
+                    collect_dep("CallUniversalProc")
+                end
             end
         end
         @required_names = @required_names - @declared_names
