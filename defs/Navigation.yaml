@@ -6,6 +6,64 @@
     name: NavCustomControlMessage
     type: int32_t
 
+# Source: Apple Navigation Services Reference, dialog customization constants.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Navigation_Services_Ref/Reference/reference.html
+- enum:
+    values:
+      - name: kNavCtlShowDesktop
+        value: 0
+      - name: kNavCtlSortBy
+        value: 1
+      - name: kNavCtlSortOrder
+        value: 2
+      - name: kNavCtlScrollHome
+        value: 3
+      - name: kNavCtlScrollEnd
+        value: 4
+      - name: kNavCtlPageUp
+        value: 5
+      - name: kNavCtlPageDown
+        value: 6
+      - name: kNavCtlGetLocation
+        value: 7
+      - name: kNavCtlSetLocation
+        value: 8
+      - name: kNavCtlGetSelection
+        value: 9
+      - name: kNavCtlSetSelection
+        value: 10
+      - name: kNavCtlShowSelection
+        value: 11
+      - name: kNavCtlOpenSelection
+        value: 12
+      - name: kNavCtlEjectVolume
+        value: 13
+      - name: kNavCtlNewFolder
+        value: 14
+      - name: kNavCtlCancel
+        value: 15
+      - name: kNavCtlAccept
+        value: 16
+      - name: kNavCtlIsPreviewShowing
+        value: 17
+      - name: kNavCtlAddControl
+        value: 18
+      - name: kNavCtlAddControlList
+        value: 19
+      - name: kNavCtlGetFirstControlID
+        value: 20
+      - name: kNavCtlSelectCustomType
+        value: 21
+      - name: kNavCtlSelectAllType
+        value: 22
+      - name: kNavCtlGetEditFileName
+        value: 23
+      - name: kNavCtlSetEditFileName
+        value: 24
+      # Navigation Services 1.1 or later.
+      - name: kNavCtlSelectEditFileName
+        value: 25
+
 - typedef:
     name: NavDialogOptionFlags
     type: uint32_t
@@ -63,9 +121,29 @@
     name: NavSortKeyField
     type: uint16_t
 
+# Source: Apple Navigation Services Reference, dialog customization constants.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Navigation_Services_Ref/Reference/reference.html
+- enum:
+    values:
+      - name: kNavSortNameField
+        value: 0
+      - name: kNavSortDateField
+        value: 1
+
 - typedef:
     name: NavPopupMenuItem
     type: uint16_t
+
+# Source: Apple Navigation Services Reference, dialog customization constants.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Navigation_Services_Ref/Reference/reference.html
+- enum:
+    values:
+      - name: kNavAllKnownFiles
+        value: 0
+      - name: kNavAllReadableFiles
+        value: 1
+      - name: kNavAllFiles
+        value: 2
 
 - typedef:
     name: NavFilterModes
@@ -104,6 +182,15 @@
 - typedef:
     name: NavSortOrder
     type: uint16_t
+
+# Source: Apple Navigation Services Reference, dialog customization constants.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Navigation_Services_Ref/Reference/reference.html
+- enum:
+    values:
+      - name: kNavSortAscending
+        value: 0
+      - name: kNavSortDescending
+        value: 1
 
 - typedef:
     name: NavTranslationOptions
