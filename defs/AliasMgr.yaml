@@ -45,6 +45,16 @@
 
 # ####
 
+# Source: Apple Folder Manager Reference, Disk and Domain Constants and
+# Folder Type Constants. Documents at volume root is supported in Mac OS 8+.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Folder_Manager/Reference/reference.html
+- enum:
+    values:
+      - name: kOnSystemDisk
+        value: -32768
+      - name: kDocumentsFolderType
+        value: "'docs'"
+
 - dispatcher:
     name: AliasDispatch
     trap: 0xA823
