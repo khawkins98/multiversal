@@ -1,0 +1,123 @@
+# CarbonLib 1.1+ table sizing/highlighting scalar contracts.
+# Public Data Browser Reference: Get/SetDataBrowserTableView ColumnWidth,
+# RowHeight, NamedColumnWidth, Geometry and HiliteStyle; Highlighting Styles.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/databrow_reference/index.html
+# DataBrowserTableViewColumnID is the documented DataBrowserPropertyID alias.
+# No column/header record layout is supplied here.
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- typedef:
+    name: DataBrowserTableViewColumnID
+    type: DataBrowserPropertyID
+
+- typedef:
+    name: DataBrowserTableViewHiliteStyle
+    type: UInt32
+
+- enum:
+    values:
+      - name: kDataBrowserTableViewMinimalHilite
+        value: 0
+      - name: kDataBrowserTableViewFillHilite
+        value: 1
+
+- function:
+    name: GetDataBrowserTableViewColumnWidth
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: width
+        type: UInt16*
+
+- function:
+    name: SetDataBrowserTableViewColumnWidth
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: width
+        type: UInt16
+
+- function:
+    name: GetDataBrowserTableViewRowHeight
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: height
+        type: UInt16*
+
+- function:
+    name: SetDataBrowserTableViewRowHeight
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: height
+        type: UInt16
+
+- function:
+    name: GetDataBrowserTableViewNamedColumnWidth
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: column
+        type: DataBrowserTableViewColumnID
+      - name: width
+        type: UInt16*
+
+- function:
+    name: SetDataBrowserTableViewNamedColumnWidth
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: column
+        type: DataBrowserTableViewColumnID
+      - name: width
+        type: UInt16
+    comment: Enable variable column widths with SetDataBrowserTableViewGeometry first.
+
+- function:
+    name: GetDataBrowserTableViewGeometry
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: variableWidthColumns
+        type: Boolean*
+      - name: variableHeightRows
+        type: Boolean*
+
+- function:
+    name: SetDataBrowserTableViewGeometry
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: variableWidthColumns
+        type: Boolean
+      - name: variableHeightRows
+        type: Boolean
+
+- function:
+    name: GetDataBrowserTableViewHiliteStyle
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: hiliteStyle
+        type: DataBrowserTableViewHiliteStyle*
+
+- function:
+    name: SetDataBrowserTableViewHiliteStyle
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: hiliteStyle
+        type: DataBrowserTableViewHiliteStyle
+
+- verbatim: "#endif /* PowerPC Carbon CFM Data Browser table metrics */"
