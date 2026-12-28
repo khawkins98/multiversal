@@ -428,3 +428,11 @@
     dispatcher: GestaltDispatch
     selector: 0x400
     returnreg: D0
+
+# Source: Apple Gestalt Manager Reference, File System Attribute Selectors.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Gestalt_Manager/Reference/reference.html
+# Bit index in the gestaltFSAttr response, not an already-shifted mask.
+- enum:
+    values:
+      - name: gestaltFSSupports2TBVols
+        value: 5
