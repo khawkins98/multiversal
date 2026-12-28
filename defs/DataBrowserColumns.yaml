@@ -1,0 +1,93 @@
+# CarbonLib 1.1+ classic list-column/header description contract.
+# TN2009 publishes complete column, property and version-zero header records:
+# https://leopard-adc.pepas.com/technotes/tn/tn2009.html
+# Public Data Browser Reference corroborates the records, scalar types,
+# AddDataBrowserListViewColumn, header version and append-column constants.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/databrow_reference/index.html
+# Nested Appearance records use their independently sourced classic field set.
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- typedef:
+    name: DataBrowserPropertyType
+    type: OSType
+
+- typedef:
+    name: DataBrowserPropertyFlags
+    type: UInt32
+
+- typedef:
+    name: DataBrowserTableViewColumnIndex
+    type: UInt32
+
+- enum:
+    values:
+      - name: kDataBrowserListViewLatestHeaderDesc
+        value: 0
+      - name: kDataBrowserTableViewLastColumn
+        value: -1
+      - name: kDataBrowserListViewAppendColumn
+        value: kDataBrowserTableViewLastColumn
+      - name: kDataBrowserIconType
+        value: "'icnr'"
+      - name: kDataBrowserTextType
+        value: "'text'"
+      - name: kDataBrowserIconAndTextType
+        value: "'ticn'"
+
+- struct:
+    name: DataBrowserPropertyDesc
+    size: 12
+    members:
+      - name: propertyID
+        type: DataBrowserPropertyID
+      - name: propertyType
+        type: DataBrowserPropertyType
+      - name: propertyFlags
+        type: DataBrowserPropertyFlags
+
+- typedef:
+    name: DataBrowserTableViewColumnDesc
+    type: DataBrowserPropertyDesc
+
+- struct:
+    name: DataBrowserListViewHeaderDesc
+    size: 46
+    members:
+      - name: version
+        type: UInt32
+      - name: minimumWidth
+        type: UInt16
+      - name: maximumWidth
+        type: UInt16
+      - name: titleOffset
+        type: SInt16
+      - name: titleString
+        type: CFStringRef
+      - name: initialOrder
+        type: DataBrowserSortOrder
+      - name: btnFontStyle
+        type: ControlFontStyleRec
+      - name: btnContentInfo
+        type: ControlButtonContentInfo
+
+- struct:
+    name: DataBrowserListViewColumnDesc
+    size: 58
+    members:
+      - name: propertyDesc
+        type: DataBrowserTableViewColumnDesc
+      - name: headerBtnDesc
+        type: DataBrowserListViewHeaderDesc
+
+- function:
+    name: AddDataBrowserListViewColumn
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: columnDesc
+        type: DataBrowserListViewColumnDesc*
+      - name: position
+        type: DataBrowserTableViewColumnIndex
+
+- verbatim: "#endif /* PowerPC Carbon CFM Data Browser list columns */"
