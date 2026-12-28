@@ -177,6 +177,11 @@
         value: 2
       - name: kNavFilteringShortCutVolumes
         value: 3
+      # Source: later Apple Navigation Services Reference, Object Filtering Constants.
+      # First release is not established by the February 1998 reference.
+      # https://leopard-adc.pepas.com/documentation/Carbon/Reference/Navigation_Services_Ref/Reference/reference.html
+      - name: kNavFilteringLocationPopup
+        value: 4
 
 - typedef:
     name: NavAskSaveChangesResult
