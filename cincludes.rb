@@ -128,7 +128,7 @@ class CIncludesGenerator < Generator
 
         out << "err = __cfmwrapper_connect(&symbol, \"\\p#{fun["cfm"]}\", \"\\p#{name}\", #{procinfo});"
         
-        if fun["return"] == "OSErr" then
+        if ["OSErr", "OSStatus"].include?(fun["return"]) then
             out << "if(err) return err;\n"
         elsif fun["return"] == "Boolean" then
             out << "if(err) return false;\n"
