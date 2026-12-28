@@ -554,7 +554,7 @@ class CIncludesGenerator < Generator
             POSTAMBLE
         end
         
-        ["Appearance", "Carbon", "Devices", "Dialogs", "Errors", "Events", "Files", "FixMath",
+        ["Components", "Appearance", "Carbon", "Devices", "Dialogs", "Errors", "Events", "Files", "FixMath",
             "Fonts", "Icons", "LowMem", "MacMemory", "MacTypes", "Memory", "Menus",
             "MixedMode", "NumberFormatting", "OSUtils", "Processes", "Quickdraw",
             "Resources", "SegLoad", "Sound", "TextEdit", "TextUtils", "Timer",

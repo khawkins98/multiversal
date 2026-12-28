@@ -25,3 +25,28 @@
 - typedef:
     name: ComponentInstance
     type: ComponentInstanceRecord*
+
+# Apple Component Manager Reference, OpenDefaultComponent and CloseComponent.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Component_Manager/Reference/reference.html
+# CFM bindings use the existing bridge; no 68K trap selector is asserted.
+- typedef:
+    name: ComponentResult
+    type: int32_t
+
+- function:
+    name: OpenDefaultComponent
+    return: ComponentInstance
+    cfm: InterfaceLib
+    args:
+      - name: componentType
+        type: OSType
+      - name: componentSubType
+        type: OSType
+
+- function:
+    name: CloseComponent
+    return: OSErr
+    cfm: InterfaceLib
+    args:
+      - name: aComponentInstance
+        type: ComponentInstance
