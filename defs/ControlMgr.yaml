@@ -11,6 +11,14 @@
       - name: scrollBarProc
         value: 16
 
+# Source: Apple Control Manager Reference, Control Definition IDs (1998).
+# https://dev.os9.ca/techpubs/new/ControlMgr8Ref/ControlMgrRef.10.html
+- enum:
+    values:
+      - name: kControlPushButtonProc
+        value: 368
+        comment: Appearance-compliant push button (CDEF 23); requires Appearance Manager.
+
 # ####
 
 - enum:
