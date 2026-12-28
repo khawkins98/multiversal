@@ -68,20 +68,35 @@
     name: NavDialogOptionFlags
     type: uint32_t
 
-# Source: Apple Navigation Services Reference, Dialog Configuration Options.
+# Source: Programming With Navigation Services (February 19, 1998), pp. 53-56.
+# Corroboration: Apple Navigation Services Reference, Dialog Configuration Options.
 # https://leopard-adc.pepas.com/documentation/Carbon/Reference/Navigation_Services_Ref/Reference/reference.html
 - enum:
     values:
+      - name: kNavDefaultNavDlogOptions
+        value: 0x000000E4
       - name: kNavNoTypePopup
         value: 0x00000001
       - name: kNavDontAutoTranslate
         value: 0x00000002
       - name: kNavDontAddTranslateItems
         value: 0x00000004
+      - name: kNavAllFilesInPopup
+        value: 0x00000010
+      - name: kNavAllowStationery
+        value: 0x00000020
       - name: kNavAllowPreviews
         value: 0x00000040
       - name: kNavAllowMultipleFiles
         value: 0x00000080
+      - name: kNavAllowInvisibleFiles
+        value: 0x00000100
+      - name: kNavDontResolveAliases
+        value: 0x00000200
+      - name: kNavSelectDefaultLocation
+        value: 0x00000400
+      - name: kNavSelectAllReadableItem
+        value: 0x00000800
 
 - typedef:
     name: NavAskDiscardChangesResult
