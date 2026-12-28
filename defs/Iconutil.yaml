@@ -812,3 +812,63 @@
     dispatcher: IconDispatch
     selector: 0x041C
     executor: C_
+
+# Sources: Apple Icon Services and Utilities Reference, reference and deprecated APIs.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/IconServices/Reference/reference.html
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/IconServices/DeprecationAppendix/AppendixADeprecatedAPI.html
+# CFM-dependent bindings; no canonical 68K trap selectors are supplied.
+- struct:
+    name: OpaqueIconRef
+
+- typedef:
+    name: IconRef
+    type: OpaqueIconRef *
+
+- typedef:
+    name: IconServicesUsageFlags
+    type: uint32_t
+
+- enum:
+    values:
+      - name: kIconServicesNormalUsageFlag
+        value: 0
+
+- function:
+    name: GetIconRefFromFile
+    return: OSErr
+    cfm: IconServicesLib
+    args:
+      - name: theFile
+        type: const FSSpec *
+      - name: theIconRef
+        type: IconRef *
+      - name: theLabel
+        type: int16_t *
+    comment: |
+      Release the returned icon reference with ReleaseIconRef when finished.
+
+- function:
+    name: ReleaseIconRef
+    return: OSErr
+    cfm: IconServicesLib
+    args:
+      - name: theIconRef
+        type: IconRef
+    comment: |
+      Decrement the reference count; do not use a reference whose count reaches zero.
+
+- function:
+    name: PlotIconRef
+    return: OSErr
+    cfm: IconServicesLib
+    args:
+      - name: theRect
+        type: const Rect *
+      - name: align
+        type: IconAlignmentType
+      - name: transform
+        type: IconTransformType
+      - name: theIconServicesUsageFlags
+        type: IconServicesUsageFlags
+      - name: theIconRef
+        type: IconRef
