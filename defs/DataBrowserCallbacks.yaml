@@ -1,0 +1,197 @@
+# CarbonLib 1.1+ native callback contract, bounded to PowerPC Carbon CFM.
+# Public Data Browser Reference: complete ten-slot DataBrowserCallbacks record,
+# Callback Data Structure Version (latest=0), first-two callback signatures,
+# Init/SetDataBrowserCallbacks and native New/Dispose UPP functions.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/databrow_reference/index.html
+# TN2009 corroborates the ten-slot order with older field/type spellings.
+# https://leopard-adc.pepas.com/technotes/tn/tn2009.html
+# Carbon Porting Guide p22 requires system UPP creation/disposal functions:
+# https://leopard-adc.pepas.com/documentation/Carbon/Conceptual/carbon_porting_guide/carbonporting.pdf
+# Opaque forward pointers follow the existing licensed generator convention;
+# no object layout, ProcInfo, descriptor construction or 68K callback ABI inferred.
+# PPC parameter passing is common to all routines (Mixed Mode Manager):
+# https://dev.os9.ca/techpubs/mac/PPCSoftware/PPCSoftware-19.html
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- struct:
+    name: OpaqueDataBrowserItemDataProc
+
+- typedef:
+    name: DataBrowserItemDataUPP
+    type: OpaqueDataBrowserItemDataProc*
+
+- struct:
+    name: OpaqueDataBrowserItemCompareProc
+
+- typedef:
+    name: DataBrowserItemCompareUPP
+    type: OpaqueDataBrowserItemCompareProc*
+
+- struct:
+    name: OpaqueDataBrowserItemNotificationProc
+
+- typedef:
+    name: DataBrowserItemNotificationUPP
+    type: OpaqueDataBrowserItemNotificationProc*
+
+- struct:
+    name: OpaqueDataBrowserAddDragItemProc
+
+- typedef:
+    name: DataBrowserAddDragItemUPP
+    type: OpaqueDataBrowserAddDragItemProc*
+
+- struct:
+    name: OpaqueDataBrowserAcceptDragProc
+
+- typedef:
+    name: DataBrowserAcceptDragUPP
+    type: OpaqueDataBrowserAcceptDragProc*
+
+- struct:
+    name: OpaqueDataBrowserReceiveDragProc
+
+- typedef:
+    name: DataBrowserReceiveDragUPP
+    type: OpaqueDataBrowserReceiveDragProc*
+
+- struct:
+    name: OpaqueDataBrowserPostProcessDragProc
+
+- typedef:
+    name: DataBrowserPostProcessDragUPP
+    type: OpaqueDataBrowserPostProcessDragProc*
+
+- struct:
+    name: OpaqueDataBrowserItemHelpContentProc
+
+- typedef:
+    name: DataBrowserItemHelpContentUPP
+    type: OpaqueDataBrowserItemHelpContentProc*
+
+- struct:
+    name: OpaqueDataBrowserGetContextualMenuProc
+
+- typedef:
+    name: DataBrowserGetContextualMenuUPP
+    type: OpaqueDataBrowserGetContextualMenuProc*
+
+- struct:
+    name: OpaqueDataBrowserSelectContextualMenuProc
+
+- typedef:
+    name: DataBrowserSelectContextualMenuUPP
+    type: OpaqueDataBrowserSelectContextualMenuProc*
+
+- funptr:
+    name: DataBrowserItemDataProcPtr
+    callconv: C
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: item
+        type: DataBrowserItemID
+      - name: property
+        type: DataBrowserPropertyID
+      - name: itemData
+        type: DataBrowserItemDataRef
+      - name: setValue
+        type: Boolean
+
+- funptr:
+    name: DataBrowserItemCompareProcPtr
+    callconv: C
+    return: Boolean
+    args:
+      - name: browser
+        type: ControlRef
+      - name: itemOne
+        type: DataBrowserItemID
+      - name: itemTwo
+        type: DataBrowserItemID
+      - name: sortProperty
+        type: DataBrowserPropertyID
+
+- enum:
+    values:
+      - name: kDataBrowserLatestCallbacks
+        value: 0
+
+- struct:
+    name: DataBrowserCallbacks
+    size: 44
+    members:
+      - name: version
+        type: UInt32
+      - name: u
+        union:
+          - name: v1
+            struct:
+              - name: itemDataCallback
+                type: DataBrowserItemDataUPP
+              - name: itemCompareCallback
+                type: DataBrowserItemCompareUPP
+              - name: itemNotificationCallback
+                type: DataBrowserItemNotificationUPP
+              - name: addDragItemCallback
+                type: DataBrowserAddDragItemUPP
+              - name: acceptDragCallback
+                type: DataBrowserAcceptDragUPP
+              - name: receiveDragCallback
+                type: DataBrowserReceiveDragUPP
+              - name: postProcessDragCallback
+                type: DataBrowserPostProcessDragUPP
+              - name: itemHelpContentCallback
+                type: DataBrowserItemHelpContentUPP
+              - name: getContextualMenuCallback
+                type: DataBrowserGetContextualMenuUPP
+              - name: selectContextualMenuCallback
+                type: DataBrowserSelectContextualMenuUPP
+
+- function:
+    name: InitDataBrowserCallbacks
+    return: OSStatus
+    args:
+      - name: callbacks
+        type: DataBrowserCallbacks*
+    comment: Set version to kDataBrowserLatestCallbacks before initialization.
+
+- function:
+    name: SetDataBrowserCallbacks
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: callbacks
+        type: const DataBrowserCallbacks*
+
+- function:
+    name: NewDataBrowserItemDataUPP
+    return: DataBrowserItemDataUPP
+    args:
+      - name: userRoutine
+        type: DataBrowserItemDataProcPtr
+
+- function:
+    name: DisposeDataBrowserItemDataUPP
+    args:
+      - name: userUPP
+        type: DataBrowserItemDataUPP
+    comment: Dispose only after the control can no longer invoke this callback.
+
+- function:
+    name: NewDataBrowserItemCompareUPP
+    return: DataBrowserItemCompareUPP
+    args:
+      - name: userRoutine
+        type: DataBrowserItemCompareProcPtr
+
+- function:
+    name: DisposeDataBrowserItemCompareUPP
+    args:
+      - name: userUPP
+        type: DataBrowserItemCompareUPP
+    comment: Dispose only after the control can no longer invoke this callback.
+
+- verbatim: "#endif /* PowerPC Carbon CFM Data Browser native callbacks */"
