@@ -1,0 +1,26 @@
+# Bounded PowerPC CFM file contracts; no private FSRef encoding inferred.
+# Public File Manager Reference: FSRef and FSpMakeFSRef.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/File_Manager/Reference/reference.html
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/File_Manager/DeprecationAppendix/AppendixADeprecatedAPI.html
+# TN2078 independently states FSRef is an opaque 80-byte array and discusses Mac OS 9.
+# https://leopard-adc.pepas.com/technotes/tn2002/tn2078.html
+# Native symbols import from InterfaceLib or CarbonLib; check availability at runtime.
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM"
+
+- struct:
+    name: FSRef
+    members:
+      - name: hidden
+        type: uint8_t[80]
+
+- function:
+    name: FSpMakeFSRef
+    return: OSErr
+    args:
+      - name: source
+        type: const FSSpec*
+      - name: newRef
+        type: FSRef*
+    comment: The source must identify an existing object; opaque bytes are File Manager-owned.
+
+- verbatim: "#endif /* PowerPC CFM file reference bridge */"
