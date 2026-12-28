@@ -1,0 +1,92 @@
+# Bounded PowerPC CFM catalog-iterator contracts, not complete catalog records.
+# Public File Manager Reference: FSIterator, FSIteratorFlags, FSCatalogInfoBitmap,
+# FSOpenIterator, FSCloseIterator and FSGetCatalogInfoBulk.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/File_Manager/Reference/reference.html
+# Classic availability: TN1184, Iterator Control Blocks, introduces these in Mac OS 9.0.
+# https://leopard-adc.pepas.com/technotes/tn/tn1184.html
+# TN2010 documents Mac OS 9.1 bulk-iteration fixes.
+# https://leopard-adc.pepas.com/technotes/tn/tn2010.html
+# Check runtime library and volume capabilities before calling.
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM"
+
+- struct:
+    name: OpaqueFSIterator
+
+- typedef:
+    name: FSIterator
+    type: OpaqueFSIterator*
+
+- typedef:
+    name: FSIteratorFlags
+    type: OptionBits
+
+- typedef:
+    name: FSCatalogInfoBitmap
+    type: UInt32
+
+# Only incomplete pointer carriers are supplied here. Pass NULL for the
+# optional catalog/name arrays; allocating these records is not yet supported.
+- struct:
+    name: FSCatalogInfo
+
+- struct:
+    name: HFSUniStr255
+
+- enum:
+    values:
+      - name: kFSIterateFlat
+        value: 0
+      - name: kFSIterateSubtree
+        value: 1
+      - name: kFSIterateDelete
+        value: 2
+      - name: kFSIterateReserved
+        value: 0xFFFFFFFC
+      - name: kFSCatInfoNone
+        value: 0
+      - name: errFSNoMoreItems
+        value: -1417
+
+- function:
+    name: FSOpenIterator
+    return: OSErr
+    args:
+      - name: container
+        type: const FSRef*
+      - name: iteratorFlags
+        type: FSIteratorFlags
+      - name: iterator
+        type: FSIterator*
+
+- function:
+    name: FSCloseIterator
+    return: OSErr
+    args:
+      - name: iterator
+        type: FSIterator
+
+- function:
+    name: FSGetCatalogInfoBulk
+    return: OSErr
+    args:
+      - name: iterator
+        type: FSIterator
+      - name: maximumObjects
+        type: ItemCount
+      - name: actualObjects
+        type: ItemCount*
+      - name: containerChanged
+        type: Boolean*
+      - name: whichInfo
+        type: FSCatalogInfoBitmap
+      - name: catalogInfos
+        type: FSCatalogInfo*
+      - name: refs
+        type: FSRef*
+      - name: specs
+        type: FSSpecPtr
+      - name: names
+        type: HFSUniStr255*
+    comment: Flat iteration; a successful call may return fewer than maximumObjects.
+
+- verbatim: "#endif /* PowerPC CFM catalog iterators */"
