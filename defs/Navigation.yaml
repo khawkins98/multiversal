@@ -223,6 +223,14 @@
     name: NavTranslationOptions
     type: uint32_t
 
+# Source: Programming With Navigation Services (February 19, 1998), pp. 61-62.
+- enum:
+    values:
+      - name: kNavTranslateInPlace
+        value: 0
+      - name: kNavTranslateCopy
+        value: 1
+
 - struct:
     name: __navcontext
 - typedef:
