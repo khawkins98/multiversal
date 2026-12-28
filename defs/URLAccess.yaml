@@ -1,0 +1,201 @@
+# URL Access Manager: bounded PowerPC CFM polling client interface.
+# Source: Apple URL Access Manager Reference (July 21, 2001), API through 2.0.3:
+# https://dev.os9.ca/techpubs/new/URL_Access_Manager/APIIndex.html
+# Function sections: Creating and Disposing of a URL Reference; Getting More
+# Control Over Data Transfer Operations; Getting Data Transfer Information;
+# Terminating Data Transfer Operations. These identify Mac OS 9 URLAccess.h.
+# Native symbols are imported from URLAccessLib (Retro68 import-name metadata).
+# The documented Carbon 1.0.2 availability is not an earliest classic version.
+# Callers must check library/symbol availability on their target system.
+#
+# No 68K entry points or wrappers: the reference's result-code table explicitly
+# identifies kURL68kNotSupportedError for calls from a 68K context.
+# PPC parameter passing follows Inside Macintosh: PowerPC System Software,
+# Mixed Mode Manager, "Specifying Procedure Information" (all PPC routines
+# use identical parameter passing). No 68K calling convention is inferred.
+#
+# This includes only the generic nonopaque UPP carrier required by URLOpen.
+# Inside Macintosh: Mac OS Runtime Architectures, "Universal Procedure Pointers
+# and Routine Descriptors", directs callers to pass UPPs as UniversalProcPtr:
+# https://dev.os9.ca/techpubs/mac/runtimehtml/RTArch-77.html
+# No callback constructors, invokers, ProcInfo, or callback record are supplied.
+# Polling callers pass a null notifyProc, zero eventRegister and null context.
+
+- struct:
+    name: OpaqueURLReference
+
+# The 2001 reference describes an opaque structure pointer; its displayed
+# typedef omits the tag. The tag is documented in the 2006 reference, p. 11:
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/URL_Access_Manager/URL_Access_Manager.pdf
+- typedef:
+    name: URLReference
+    type: OpaqueURLReference*
+
+- typedef:
+    name: URLState
+    type: uint32_t
+
+- typedef:
+    name: URLOpenFlags
+    type: uint32_t
+
+- typedef:
+    name: URLEventMask
+    type: uint32_t
+
+# The URL reference calls notifyProc a Universal Procedure Pointer. This
+# alias expresses generic UPP mode, not the SDK's opaque UPP implementation.
+- typedef:
+    name: URLNotifyUPP
+    type: UniversalProcPtr
+
+# Reference: Enumerations/Data_Transfe_te_Constants.html. The missing zero
+# in the old web rendering is corroborated by the 2006 reference, p. 22.
+- enum:
+    values:
+      - name: kURLNullState
+        value: 0
+      - name: kURLInitiatingState
+        value: 1
+      - name: kURLLookingUpHostState
+        value: 2
+      - name: kURLConnectingState
+        value: 3
+      - name: kURLResourceFoundState
+        value: 4
+      - name: kURLDownloadingState
+        value: 5
+      - name: kURLDataAvailableState
+        value: 21
+      - name: kURLTransactionCompleteState
+        value: 6
+      - name: kURLErrorOccurredState
+        value: 7
+      - name: kURLAbortingState
+        value: 8
+      - name: kURLCompletedState
+        value: 9
+      - name: kURLUploadingState
+        value: 10
+
+# Reference: Enumerations/Data_Transfe1sk_Constants.html.
+- enum:
+    values:
+      - name: kURLReplaceExistingFlag
+        value: 1
+      - name: kURLBinHexFileFlag
+        value: 2
+      - name: kURLExpandFileFlag
+        value: 4
+      - name: kURLUploadFlag
+        value: 32
+      - name: kURLIsDirectoryHintFlag
+        value: 64
+      - name: kURLDoNotTryAnonymousFlag
+        value: 128
+      - name: kURLDirectoryListingFlag
+        value: 256
+      - name: kURLNoAutoRedirectFlag
+        value: 1024
+      - name: kURLDebinhexOnlyFlag
+        value: 2048
+
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM"
+
+- function:
+    name: URLNewReference
+    return: OSStatus
+    args:
+      - name: url
+        type: const char*
+      - name: urlRef
+        type: URLReference*
+    comment: Dispose the reference even when its transfer fails.
+
+- function:
+    name: URLOpen
+    return: OSStatus
+    args:
+      - name: urlRef
+        type: URLReference
+      - name: fileSpec
+        type: FSSpec*
+      - name: openFlags
+        type: URLOpenFlags
+      - name: notifyProc
+        type: URLNotifyUPP
+      - name: eventRegister
+        type: URLEventMask
+      - name: userContext
+        type: void*
+
+- function:
+    name: URLIdle
+    return: OSStatus
+    args:
+      - name: ""
+        type: void
+
+- function:
+    name: URLGetDataAvailable
+    return: OSStatus
+    args:
+      - name: urlRef
+        type: URLReference
+      - name: dataSize
+        type: Size*
+
+- function:
+    name: URLGetBuffer
+    return: OSStatus
+    args:
+      - name: urlRef
+        type: URLReference
+      - name: buffer
+        type: void**
+      - name: bufferSize
+        type: Size*
+    comment: Release the borrowed buffer promptly with URLReleaseBuffer.
+
+- function:
+    name: URLReleaseBuffer
+    return: OSStatus
+    args:
+      - name: urlRef
+        type: URLReference
+      - name: buffer
+        type: void*
+
+- function:
+    name: URLGetCurrentState
+    return: OSStatus
+    args:
+      - name: urlRef
+        type: URLReference
+      - name: state
+        type: URLState*
+
+- function:
+    name: URLGetError
+    return: OSStatus
+    args:
+      - name: urlRef
+        type: URLReference
+      - name: urlError
+        type: OSStatus*
+
+- function:
+    name: URLAbort
+    return: OSStatus
+    args:
+      - name: urlRef
+        type: URLReference
+
+- function:
+    name: URLDisposeReference
+    return: OSStatus
+    args:
+      - name: urlRef
+        type: URLReference
+
+- verbatim: "#endif /* PowerPC CFM URL Access client */"
