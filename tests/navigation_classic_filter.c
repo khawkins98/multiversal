@@ -1,8 +1,9 @@
-/* Classic filter modes from the February 1998 reference, p. 62. */
+/* Mode values from the February 1998 reference, p. 62; scalar type from
+ * Navigation Services Reference, Object Filtering Constants. */
 #include <Navigation.h>
 #define CHECK(name, expression) typedef char name[(expression) ? 1 : -1]
-CHECK(mode_width, sizeof(NavFilterModes) == 4);
-CHECK(mode_unsigned, (NavFilterModes)-1 > 0);
+CHECK(mode_width, sizeof(NavFilterModes) == 2);
+CHECK(mode_signed, (NavFilterModes)-1 < 0);
 CHECK(browser, kNavFilteringBrowserList == 0);
 CHECK(favorites, kNavFilteringFavorites == 1);
 CHECK(recents, kNavFilteringRecents == 2);

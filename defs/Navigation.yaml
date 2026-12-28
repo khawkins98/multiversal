@@ -160,9 +160,11 @@
       - name: kNavAllFiles
         value: 2
 
+# Source: Apple Navigation Services Reference, Object Filtering Constants (SInt16).
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Navigation_Services_Ref/Reference/reference.html
 - typedef:
     name: NavFilterModes
-    type: uint32_t
+    type: int16_t
 
 # Source: Programming With Navigation Services (February 19, 1998), p. 62.
 - enum:
