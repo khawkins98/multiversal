@@ -1,0 +1,23 @@
+# Source: Apple Event Manager Reference, CreateObjSpecifier.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Apple_Event_Manager/Reference/reference.html
+# CFM-dependent binding; no canonical 68K trap selector is supplied.
+- function:
+    name: CreateObjSpecifier
+    return: OSErr
+    cfm: ObjectSupportLib
+    args:
+      - name: desiredClass
+        type: DescType
+      - name: theContainer
+        type: AEDesc *
+      - name: keyForm
+        type: DescType
+      - name: keyData
+        type: AEDesc *
+      - name: disposeInputs
+        type: Boolean
+      - name: objSpecifier
+        type: AEDesc *
+    comment: |
+      Pass true to dispose of the input descriptors. Dispose of the successful
+      output descriptor with AEDisposeDesc after use.

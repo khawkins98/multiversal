@@ -559,7 +559,7 @@ class CIncludesGenerator < Generator
             "MixedMode", "NumberFormatting", "OSUtils", "Processes", "Quickdraw",
             "Resources", "SegLoad", "Sound", "TextEdit", "TextUtils", "Timer",
             "ToolUtils", "Traps", "Types", "Windows", "ConditionalMacros",
-            "Gestalt", "AppleEvents", "Serial", "StandardFile", "Strings",
+            "Gestalt", "AppleEvents", "AEObjects", "Serial", "StandardFile", "Strings",
             "Navigation", "Drag", "DriverServices", "Kernel", "Interrupts",
             "NameRegistry", "PCI"].each do |name|
             File.open("#{$options.output_dir}/CIncludes/#{name}.h", "w") do |f|
