@@ -1,0 +1,55 @@
+# CarbonLib 1.1+; public Data Browser Reference, Create/Get/Set view style.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/databrow_reference/index.html
+# WindowRef alias: public Window Manager Reference, WindowRef.
+# No callback or column-record layouts are inferred here.
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- typedef:
+    name: WindowRef
+    type: WindowPtr
+
+- typedef:
+    name: DataBrowserViewStyle
+    type: OSType
+
+- enum:
+    values:
+      - name: kDataBrowserNoView
+        value: 0x3F3F3F3F
+      - name: kDataBrowserListView
+        value: "'lstv'"
+      - name: kDataBrowserColumnView
+        value: "'clmv'"
+
+- function:
+    name: CreateDataBrowserControl
+    return: OSStatus
+    args:
+      - name: window
+        type: WindowRef
+      - name: boundsRect
+        type: const Rect*
+      - name: style
+        type: DataBrowserViewStyle
+      - name: outControl
+        type: ControlRef*
+
+- function:
+    name: GetDataBrowserViewStyle
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: style
+        type: DataBrowserViewStyle*
+
+- function:
+    name: SetDataBrowserViewStyle
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: style
+        type: DataBrowserViewStyle
+
+- verbatim: "#endif /* PowerPC Carbon CFM Data Browser */"

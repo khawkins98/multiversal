@@ -573,7 +573,7 @@ class CIncludesGenerator < Generator
             "ToolUtils", "Traps", "Types", "Windows", "ConditionalMacros",
             "Gestalt", "AppleEvents", "AEObjects", "Folders", "Serial", "StandardFile", "Strings",
             "Navigation", "Drag", "DriverServices", "Kernel", "Interrupts",
-            "NameRegistry", "PCI", "URLAccess"].each do |name|
+            "NameRegistry", "PCI", "URLAccess", "DataBrowser"].each do |name|
             File.open("#{$options.output_dir}/CIncludes/#{name}.h", "w") do |f|
                 f << "#pragma once\n"
                 f << "#include \"Multiverse.h\"\n"
