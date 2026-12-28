@@ -642,6 +642,7 @@
     name: HiliteRGB
     type: RGBColor
     address: 0xDA0
+    volatile-address: true
     comment: |
       QuickDraw IMV-62 (true);
 

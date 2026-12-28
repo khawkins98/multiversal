@@ -435,7 +435,18 @@ class CIncludesGenerator < Generator
         if value["type"] =~ /^(.*)\[[^\[\]]*\]$/ then
             declare_inline("LMGet" + value["name"], $1 + "*", [], "(#{$1}*)" + hexlit(value["address"]))
         else
-            expr = "*(#{value["type"]}*)" + hexlit(value["address"])
+            if value["volatile-address"] then
+                # A volatile pointer carrier prevents GCC from treating an absolute
+                # low-memory address as a zero-sized C object. Keep the unqualified
+                # lvalue contract: volatile aggregate copies are invalid in C++.
+                helper = "__multiversal_LMAddress" + value["name"]
+                @out << "static inline #{value["type"]} *#{helper}(void) {\n"
+                @out << "    #{value["type"]} * volatile address = (#{value["type"]} *)#{hexlit(value["address"])};\n"
+                @out << "    return address;\n}\n"
+                expr = "*#{helper}()"
+            else
+                expr = "*(#{value["type"]}*)" + hexlit(value["address"])
+            end
             declare_inline("LMGet" + value["name"], value["type"], [], expr)
             declare_inline("LMSet" + value["name"], "void",
                 [{"type" => value["type"], "name" => "val"}], expr + " = val")
