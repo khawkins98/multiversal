@@ -1,0 +1,79 @@
+# CarbonLib 1.1+ scalar selection contract, without callback/column records.
+# Public Data Browser Reference: GetDataBrowserSelectionAnchor,
+# MoveDataBrowserSelectionAnchor, SetDataBrowserSelectedItems, ItemID,
+# Selection Anchor Directions and Selection State Options.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/databrow_reference/index.html
+# TN2009 independently explains classic selection behavior. Its older mutable
+# items pointer is input-only; the current reference supplies const qualification.
+# https://leopard-adc.pepas.com/technotes/tn/tn2009.html
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- typedef:
+    name: DataBrowserItemID
+    type: UInt32
+
+- typedef:
+    name: DataBrowserSelectionAnchorDirection
+    type: UInt32
+
+- typedef:
+    name: DataBrowserSetOption
+    type: UInt32
+
+- enum:
+    values:
+      - name: kDataBrowserNoItem
+        value: 0
+      - name: kDataBrowserSelectionAnchorUp
+        value: 0
+      - name: kDataBrowserSelectionAnchorDown
+        value: 1
+      - name: kDataBrowserSelectionAnchorLeft
+        value: 2
+      - name: kDataBrowserSelectionAnchorRight
+        value: 3
+      - name: kDataBrowserItemsAdd
+        value: 0
+      - name: kDataBrowserItemsAssign
+        value: 1
+      - name: kDataBrowserItemsToggle
+        value: 2
+      - name: kDataBrowserItemsRemove
+        value: 3
+
+- function:
+    name: GetDataBrowserSelectionAnchor
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: first
+        type: DataBrowserItemID*
+      - name: last
+        type: DataBrowserItemID*
+
+- function:
+    name: MoveDataBrowserSelectionAnchor
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: direction
+        type: DataBrowserSelectionAnchorDirection
+      - name: extendSelection
+        type: Boolean
+
+- function:
+    name: SetDataBrowserSelectedItems
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: numItems
+        type: ItemCount
+      - name: items
+        type: const DataBrowserItemID*
+      - name: operation
+        type: DataBrowserSetOption
+
+- verbatim: "#endif /* PowerPC Carbon CFM Data Browser selection */"
