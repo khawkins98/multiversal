@@ -359,3 +359,15 @@
       - name: h
         type: INTEGER
     size: 4
+
+# Source: Apple Inside Macintosh, Date, Time, and Measurement Utilities,
+# C summary of UnsignedWide (high-order word first).
+# https://leopard-adc.pepas.com/documentation/mac/pdf/Operating_System_Utilities/DT_And_M_Utilities.pdf
+- struct:
+    name: UnsignedWide
+    members:
+      - name: hi
+        type: uint32_t
+      - name: lo
+        type: uint32_t
+    size: 8

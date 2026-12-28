@@ -3426,3 +3426,104 @@
         type: SignedByte
       - name: ioACUser
         type: SignedByte
+
+# Sources: Apple File Manager Reference, XVolumeParam; TN1041 PBXGetVolInfo;
+# FL08 specifies the classic UnsignedWide trailing fields.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/File_Manager/Reference/reference.html
+# https://leopard-adc.pepas.com/technotes/tn/tn1041.html
+# https://leopard-adc.pepas.com/qa/fl/fl08.html
+- struct:
+    name: XVolumeParam
+    members:
+      - name: qLink
+        type: QElemPtr
+      - name: qType
+        type: int16_t
+      - name: ioTrap
+        type: int16_t
+      - name: ioCmdAddr
+        type: Ptr
+      - name: ioCompletion
+        type: ProcPtr
+      - name: ioResult
+        type: OSErr
+      - name: ioNamePtr
+        type: StringPtr
+      - name: ioVRefNum
+        type: int16_t
+      - name: ioXVersion
+        type: uint32_t
+      - name: ioVolIndex
+        type: int16_t
+      - name: ioVCrDate
+        type: uint32_t
+      - name: ioVLsMod
+        type: uint32_t
+      - name: ioVAtrb
+        type: int16_t
+      - name: ioVNmFls
+        type: uint16_t
+      - name: ioVBitMap
+        type: uint16_t
+      - name: ioAllocPtr
+        type: uint16_t
+      - name: ioVNmAlBlks
+        type: uint16_t
+      - name: ioVAlBlkSiz
+        type: uint32_t
+      - name: ioVClpSiz
+        type: uint32_t
+      - name: ioAlBlSt
+        type: uint16_t
+      - name: ioVNxtCNID
+        type: uint32_t
+      - name: ioVFrBlk
+        type: uint16_t
+      - name: ioVSigWord
+        type: uint16_t
+      - name: ioVDrvInfo
+        type: int16_t
+      - name: ioVDRefNum
+        type: int16_t
+      - name: ioVFSID
+        type: int16_t
+      - name: ioVBkUp
+        type: uint32_t
+      - name: ioVSeqNum
+        type: int16_t
+      - name: ioVWrCnt
+        type: uint32_t
+      - name: ioVFilCnt
+        type: uint32_t
+      - name: ioVDirCnt
+        type: uint32_t
+      - name: ioVFndrInfo
+        type: int32_t[8]
+      - name: ioVTotalBytes
+        type: UnsignedWide
+      - name: ioVFreeBytes
+        type: UnsignedWide
+    size: 138
+
+- typedef:
+    name: XVolumeParamPtr
+    type: XVolumeParam *
+
+# TN1041 documents HFSDispatch selector 0x0012. TN1127 prose documents
+# the synchronous trap word 0xA060, A0 parameter and D0 result.
+# https://leopard-adc.pepas.com/technotes/tn/tn1127.html
+# PowerPC calls the existing InterfaceLib export directly.
+- function:
+    name: PBXGetVolInfoSync
+    return: OSErr
+    args:
+      - name: paramBlock
+        type: XVolumeParamPtr
+        register: A0
+    dispatcher: FSDispatch
+    selector: 0x0012
+    trap: 0xA060
+    returnreg: D0
+    comment: |
+      Check gestaltFSSupports2TBVols in gestaltFSAttr before use.
+      Set ioXVersion to zero. This declaration exposes only synchronous calls.
