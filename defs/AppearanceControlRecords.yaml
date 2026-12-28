@@ -1,0 +1,81 @@
+# Appearance Manager 1.0+ control font/content records, classic field set.
+# Public Mac OS 8 Control Manager Reference, Data Types and Content Types:
+# https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/ControlManager/ControlMgr8Ref/ControlMgrRef.e.html
+# https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/ControlManager/ControlMgr8Ref/ControlMgrRef.18.html
+# The old displayed iconRef member says Handle, but its same-page prose says it
+# contains an IconRef. The modern public reference corroborates that typed member:
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/Control_Manager/Reference/reference.html
+# Later ICONHandle/CGImageRef alternatives are outside this classic field set.
+# Existing toolbox packing applies; these are not PowerPC-native records.
+
+- struct:
+    name: ControlFontStyleRec
+    size: 24
+    members:
+      - name: flags
+        type: SInt16
+      - name: font
+        type: SInt16
+      - name: size
+        type: SInt16
+      - name: style
+        type: SInt16
+      - name: mode
+        type: SInt16
+      - name: just
+        type: SInt16
+      - name: foreColor
+        type: RGBColor
+      - name: backColor
+        type: RGBColor
+
+- typedef:
+    name: ControlFontStylePtr
+    type: ControlFontStyleRec*
+
+- typedef:
+    name: ControlContentType
+    type: SInt16
+
+- enum:
+    values:
+      - name: kControlContentTextOnly
+        value: 0
+      - name: kControlContentIconSuiteRes
+        value: 1
+      - name: kControlContentCIconRes
+        value: 2
+      - name: kControlContentPictRes
+        value: 3
+      - name: kControlContentIconSuiteHandle
+        value: 129
+      - name: kControlContentCIconHandle
+        value: 130
+      - name: kControlContentPictHandle
+        value: 131
+      - name: kControlContentIconRef
+        value: 132
+        comment: Requires Mac OS 8.5 or later.
+
+- struct:
+    name: ControlButtonContentInfo
+    size: 6
+    members:
+      - name: contentType
+        type: ControlContentType
+      - name: u
+        union:
+          - name: resID
+            type: SInt16
+          - name: cIconHandle
+            type: CIconHandle
+          - name: iconSuite
+            type: Handle
+          - name: iconRef
+            type: IconRef
+          - name: picture
+            type: PicHandle
+
+- typedef:
+    name: ControlButtonContentInfoPtr
+    type: ControlButtonContentInfo*
