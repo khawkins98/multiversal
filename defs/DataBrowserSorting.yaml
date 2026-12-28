@@ -1,0 +1,63 @@
+# CarbonLib 1.1+ scalar sorting contract, separate from callback/column records.
+# Public Data Browser Reference: Get/SetDataBrowserSortOrder/SortProperty,
+# DataBrowserPropertyID and Sorting Orders.
+# https://leopard-adc.pepas.com/documentation/Carbon/Reference/databrow_reference/index.html
+# Classic context and sorting behavior: TN2009, The Browser Control.
+# https://leopard-adc.pepas.com/technotes/tn/tn2009.html
+- verbatim: "#if TARGET_CPU_PPC && TARGET_RT_MAC_CFM && TARGET_API_MAC_CARBON"
+
+- typedef:
+    name: DataBrowserPropertyID
+    type: UInt32
+
+- typedef:
+    name: DataBrowserSortOrder
+    type: UInt16
+
+- enum:
+    values:
+      - name: kDataBrowserOrderUndefined
+        value: 0
+        comment: Unsupported sentinel; use Increasing or Decreasing for an explicit sort.
+      - name: kDataBrowserOrderIncreasing
+        value: 1
+      - name: kDataBrowserOrderDecreasing
+        value: 2
+
+- function:
+    name: GetDataBrowserSortOrder
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: order
+        type: DataBrowserSortOrder*
+
+- function:
+    name: SetDataBrowserSortOrder
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: order
+        type: DataBrowserSortOrder
+
+- function:
+    name: GetDataBrowserSortProperty
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: property
+        type: DataBrowserPropertyID*
+
+- function:
+    name: SetDataBrowserSortProperty
+    return: OSStatus
+    args:
+      - name: browser
+        type: ControlRef
+      - name: property
+        type: DataBrowserPropertyID
+
+- verbatim: "#endif /* PowerPC Carbon CFM Data Browser sorting */"
