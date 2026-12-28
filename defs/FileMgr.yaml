@@ -3515,6 +3515,7 @@
 # PowerPC calls the existing InterfaceLib export directly.
 - function:
     name: PBXGetVolInfoSync
+    m68k-glue: true
     return: OSErr
     args:
       - name: paramBlock

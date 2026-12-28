@@ -17,7 +17,7 @@ CHECK(finder_offset, offsetof(XVolumeParam,ioVFndrInfo)==90);
 CHECK(total_offset, offsetof(XVolumeParam,ioVTotalBytes)==122);
 CHECK(free_offset, offsetof(XVolumeParam,ioVFreeBytes)==130);
 #ifndef LINK_CALLS_ONLY
-OSErr (pascal *extended_volume_signature)(XVolumeParamPtr) = PBXGetVolInfoSync;
+OSErr (pascal * volatile extended_volume_signature)(XVolumeParamPtr) = PBXGetVolInfoSync;
 #ifdef REJECT_WIDE_RETURN
 OSStatus (pascal *bad)(XVolumeParamPtr) = PBXGetVolInfoSync;
 #endif
@@ -28,4 +28,12 @@ OSErr (pascal *bad)(const XVolumeParam *) = PBXGetVolInfoSync;
 OSErr extended_volume_call(XVolumeParamPtr pb) {
     return PBXGetVolInfoSync(pb);
 }
-int main(void) { static XVolumeParam pb; return extended_volume_call(&pb); }
+int main(void) {
+    static XVolumeParam pb;
+    OSErr direct = extended_volume_call(&pb);
+#ifndef LINK_CALLS_ONLY
+    return direct | extended_volume_signature(&pb);
+#else
+    return direct;
+#endif
+}

@@ -126,6 +126,7 @@
                 "trap": { "type": "integer" },
                 "inline": { "type": "string" },
                 "noinline": { "type": "string" },
+                "m68k-glue": { "type": "boolean", "description": "Emit an addressable 68K register-trap wrapper using generated glue." },
                 "body": { "type": "string" },
                 "executor": { "oneOf": [ {"type":"string"}, {"type":"boolean"}] },
                 "returnreg": { "$ref": "#/definitions/reg" },

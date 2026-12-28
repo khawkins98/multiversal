@@ -89,7 +89,12 @@ class CIncludesGenerator < Generator
                 assigns << "_#{arg["name"]} = #{arg["name"]};"
 
                 clobbers.delete?(register)
-                inputs << "\"r\"(_#{arg["name"]})"
+                # Opt-in wrappers must not assume a trap preserves argument registers.
+                if fun["m68k-glue"] then
+                    outputs << "\"+r\"(_#{arg["name"]})"
+                else
+                    inputs << "\"r\"(_#{arg["name"]})"
+                end
             end
         end
         
@@ -161,7 +166,7 @@ class CIncludesGenerator < Generator
             return
         end
 
-        complex = false
+        complex = fun["m68k-glue"] || false
 
         name = fun["name"]
         args = (fun["args"] or [])
@@ -231,6 +236,11 @@ class CIncludesGenerator < Generator
         declare_trapnum(name, trap | trapbits) if trap and declare_trap
         
         m68kinlines = m68kinlines.map {|x| hexlit(x)}
+        glue_register = /\A(?:[AD][0-7]|(?:Out|InOut)<[AD][0-7](?:, *[AD][0-7])?>)\z/
+        if fun["m68k-glue"] && (m68kinlines.empty? || args.any? {|arg| !(arg["register"] =~ glue_register)} ||
+                (fun["return"] && fun["return"] != "void" && !fun["returnreg"])) then
+            raise ArgumentError, "m68k-glue requires a register-based trap: #{name}"
+        end
         
 
         if fun["args"] or fun["returnreg"] then
